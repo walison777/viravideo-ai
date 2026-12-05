@@ -1,0 +1,55 @@
+# ViraVídeo AI
+
+## Sobre o projeto
+
+O ViraVideo AI tem como objetivo facilitar a criação de vídeos utilizando recursos de inteligência artificial.
+
+## O que está incluído
+
+- Interface responsiva em português.
+- Seleção de estilo, duração e formato do vídeo.
+- Cloudflare Pages Functions para iniciar e consultar tarefas.
+- Integração preparada com Runway Dev / Seedance 2.5.
+- Código de acesso compartilhado para restringir o uso.
+
+## Antes de publicar
+
+A geração real de vídeos depende de uma conta Runway Dev com créditos disponíveis e de uma chave de API. A hospedagem do site pode ter uma opção gratuita, mas a geração de vídeos é cobrada pelo provedor e não é ilimitada nem garantidamente gratuita.
+
+O modelo configurado é `seedance2_5`. Consulte os modelos e preços atuais:
+https://docs.dev.runwayml.com/guides/models/
+
+## Publicar no GitHub e Cloudflare Pages
+
+1. Extraia este ZIP no celular ou computador.
+2. Envie **os arquivos e pastas que estão dentro dele** para a raiz do repositório GitHub. Não envie apenas o ZIP.
+3. Confirme que `index.html`, `wrangler.toml` e a pasta `functions/` aparecem diretamente na página principal do repositório.
+4. No Cloudflare, crie um projeto Pages conectado ao repositório.
+5. Use a raiz do repositório como diretório do projeto. Não há etapa de build; o diretório de saída é `.`.
+6. Nas configurações do projeto Pages, crie as variáveis secretas:
+   - `RUNWAYML_API_SECRET`: sua chave privada da API Runway Dev.
+   - `SITE_ACCESS_CODE`: um código de acesso forte que você fornecerá aos usuários autorizados.
+7. Faça um novo deploy após adicionar os secrets.
+
+Nunca coloque `RUNWAYML_API_SECRET` no HTML, no JavaScript do navegador, no GitHub ou em mensagens. Não compartilhe capturas de tela que mostrem a chave.
+
+Documentação Cloudflare Pages:
+https://developers.cloudflare.com/pages/get-started/git-integration/
+
+Documentação da API Runway:
+https://docs.dev.runwayml.com/api/
+
+## Arquivos principais
+
+- `index.html`: interface do site.
+- `functions/api/generate.js`: inicia a geração do vídeo.
+- `functions/api/tasks/[id].js`: consulta o andamento da tarefa.
+- `wrangler.toml`: configuração do Cloudflare Pages.
+- `.gitignore`: evita enviar arquivos locais e secrets.
+
+## Limitações e cuidados
+
+- O código de acesso compartilhado é uma proteção básica, não substitui autenticação individual nem controles contra abuso.
+- Configure limites e monitore o consumo/créditos na conta do provedor antes de divulgar o site publicamente.
+- Os links de saída de vídeo são fornecidos pelo provedor; o projeto não inclui armazenamento permanente próprio.
+- A compatibilidade, disponibilidade e os preços dos modelos podem mudar. Consulte a documentação oficial antes de usar.
